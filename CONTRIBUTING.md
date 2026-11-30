@@ -21,4 +21,3 @@ We appreciate any pull requests for changes you may have in mind! Here are some 
 * Format your code using `./gradlew spotlessApply`.
 
 * On your first pull request, the CLA Assistant bot will give you a link to sign this project's Contributor License Agreement, required to add your code to the repository. This license is non-optional and we cannot accept any PRs from contributors who have not signed the CLA.
-
