@@ -87,7 +87,7 @@ val protoc_platform: String? by project
 // the protocol submodule. The rpc/ and roomrpc/ trees are psrpc service defs that
 // import non-vendored options and aren't used here, so they're excluded. Using a
 // proto srcDir (rather than file extraction) preserves the directory layout so
-// imports like "logger/options.proto" resolve.
+// imports like "logger/options.proto" and "exposure/options.proto" resolve.
 val vendoredProtos = listOf(
     "livekit_models.proto",
     "livekit_room.proto",
@@ -102,6 +102,7 @@ val vendoredProtos = listOf(
     "livekit_connector.proto",
     "livekit_connector_twilio.proto",
     "livekit_connector_whatsapp.proto",
+    "exposure/options.proto",
     "logger/options.proto",
 )
 
