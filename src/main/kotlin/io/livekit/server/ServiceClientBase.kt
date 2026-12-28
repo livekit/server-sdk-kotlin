@@ -25,10 +25,13 @@ internal fun Duration.toProto(): com.google.protobuf.Duration =
         .setNanos(nano)
         .build()
 
+/** Lifetime of the token that a client signs for each request. */
+internal val REQUEST_TOKEN_TTL_MS: Long = TimeUnit.MILLISECONDS.convert(10, TimeUnit.MINUTES)
+
 open class ServiceClientBase(
     private val apiKey: String,
     private val secret: String,
-    private val ttl: Long = TimeUnit.MILLISECONDS.convert(10, TimeUnit.MINUTES),
+    private val ttl: Long = REQUEST_TOKEN_TTL_MS,
     // A pre-signed token, set by LiveKitAPI for token auth; sent verbatim,
     // skipping per-call signing.
     private val token: String? = null,

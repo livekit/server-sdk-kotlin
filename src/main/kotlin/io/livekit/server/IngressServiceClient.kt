@@ -209,6 +209,7 @@ class IngressServiceClient(
         token?.let { return "Bearer $it" }
         val accessToken = AccessToken(apiKey, secret)
         accessToken.addGrants(*videoGrants)
+        accessToken.ttl = REQUEST_TOKEN_TTL_MS
 
         val jwt = accessToken.toJwt()
 

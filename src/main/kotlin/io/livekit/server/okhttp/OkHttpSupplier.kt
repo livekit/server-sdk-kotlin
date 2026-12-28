@@ -35,7 +35,7 @@ class OkHttpFactory
 @JvmOverloads
 constructor(
     /**
-     * When set to true, turns on body level logging.
+     * When set to true, turns on body level logging. The `Authorization` header is redacted.
      */
     val logging: Boolean = false,
     /**
@@ -51,6 +51,7 @@ constructor(
             if (logging) {
                 val loggingInterceptor = HttpLoggingInterceptor()
                 loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY)
+                loggingInterceptor.redactHeader("Authorization")
                 addInterceptor(loggingInterceptor)
             }
             okHttpConfigurator?.accept(this)
