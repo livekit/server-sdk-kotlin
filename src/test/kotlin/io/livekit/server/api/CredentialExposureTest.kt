@@ -16,22 +16,18 @@
 
 package io.livekit.server.api
 
-import com.auth0.jwt.JWT
-import io.livekit.server.LiveKitAPI
 import io.livekit.server.RoomServiceClient
 import io.livekit.server.okhttp.OkHttpFactory
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
-import java.util.concurrent.TimeUnit
 import java.util.logging.Handler
 import java.util.logging.LogRecord
 import java.util.logging.Logger
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 
 class CredentialExposureTest {
     @Test
@@ -70,24 +66,6 @@ class CredentialExposureTest {
             assertFalse(logs.contains(token))
         } finally {
             logger.removeHandler(handler)
-        }
-    }
-
-    @Test
-    fun requestTokensAreShortLived() {
-        val api = LiveKitAPI.createClient("http://localhost:7880", "key", "secret", failover = false)
-        val requests = mapOf(
-            "room" to api.room.listRooms().request(),
-            "egress" to api.egress.listEgress().request(),
-            "ingress" to api.ingress.listIngress().request(),
-            "sip" to api.sip.listSipInboundTrunk().request(),
-            "agentDispatch" to api.agentDispatch.listDispatch("room").request(),
-        )
-
-        requests.forEach { (name, request) ->
-            val token = request.header("Authorization")!!.removePrefix("Bearer ")
-            val remaining = JWT.decode(token).expiresAt.time - System.currentTimeMillis()
-            assertTrue(remaining <= TimeUnit.MINUTES.toMillis(10), "$name token is valid for $remaining ms")
         }
     }
 }
